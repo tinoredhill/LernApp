@@ -1,0 +1,943 @@
+{
+ "subject": "ma",
+ "status": "aktuell",
+ "quelle": "lokal: m9-aehnlichkeit (Theorieheft Ähnlichkeit, Lernziele 1–12) – Entwurf, inaktiv, nicht in der App",
+ "topic": {
+  "id": "mathe9-aehnlichkeit",
+  "name": "Ähnlichkeit",
+  "goals": {
+   "1": "Kongruente und ähnliche Figuren unterscheiden",
+   "2": "Mit Seitenverhältnissen oder Winkeln prüfen, ob Figuren ähnlich sind",
+   "3": "Zentrische Streckung: Streckzentrum, Streckfaktor, Bildpunkt",
+   "4": "Mit k > 1 und 0 < k < 1 zentrisch strecken",
+   "5": "Mit k < 0 zentrisch strecken",
+   "6": "Streckzentrum und Streckfaktor bestimmen",
+   "7": "Längen, Winkel und Umfang mit k berechnen",
+   "8": "Mit dem Massstab umrechnen",
+   "9": "Warum Flächen mit k² und Volumen mit k³ wachsen",
+   "10": "Fläche, Oberfläche und Volumen mit k² und k³ berechnen",
+   "11": "Sachaufgaben aus dem Alltag lösen",
+   "12": "k aus einem Flächen- oder Volumenverhältnis zurückrechnen"
+  },
+  "questions": [
+   {
+    "id": "AE001",
+    "goal": 1,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Zwei Figuren haben die gleiche Form und die gleiche Grösse. Wie nennt man sie? (TH S. 2)",
+    "options": [
+     "gestreckt",
+     "verzerrt",
+     "gekippt",
+     "kongruent"
+    ],
+    "answer": 3,
+    "explanation": "Gleiche Form und gleiche Grösse heisst kongruent (deckungsgleich)."
+   },
+   {
+    "id": "AE002",
+    "goal": 1,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Ein Foto und seine Vergrösserung auf die doppelte Breite und Höhe sind ähnlich. (TH S. 2)",
+    "answer": true,
+    "explanation": "Richtig. Alle Längen werden mal 2 gerechnet, die Form bleibt gleich."
+   },
+   {
+    "id": "AE003",
+    "goal": 1,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was bleibt bei ähnlichen Figuren immer gleich? (TH S. 2)",
+    "options": [
+     "die Winkel",
+     "die Seiten",
+     "der Umfang",
+     "die Fläche"
+    ],
+    "answer": 0,
+    "explanation": "Ähnliche Figuren haben gleich grosse Winkel; die Längen ändern sich mit k."
+   },
+   {
+    "id": "AE004",
+    "goal": 1,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne zu. (TH S. 2)",
+    "pairs": [
+     [
+      "gleiche Form, gleiche Grösse",
+      "kongruent"
+     ],
+     [
+      "gleiche Form, andere Grösse",
+      "ähnlich"
+     ],
+     [
+      "andere Form",
+      "nicht ähnlich"
+     ]
+    ],
+    "explanation": "Kongruent: deckungsgleich. Ähnlich: gleiche Form, Längen mal k."
+   },
+   {
+    "id": "AE005",
+    "goal": 1,
+    "level": "E",
+    "type": "tf",
+    "prompt": "Zwei beliebige Quadrate sind immer ähnlich. (TH S. 3)",
+    "answer": true,
+    "explanation": "Richtig. Alle Winkel sind 90°, und beide Seiten wachsen mit dem gleichen Faktor."
+   },
+   {
+    "id": "AE006",
+    "goal": 2,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Ein Rechteck misst 5 cm × 2 cm. Welches Rechteck ist ähnlich dazu? (TH S. 3)",
+    "options": [
+     "15 cm × 12 cm",
+     "8 cm × 4 cm",
+     "15 cm × 6 cm",
+     "10 cm × 3 cm"
+    ],
+    "answer": 2,
+    "explanation": "15 : 5 = 3 und 6 : 2 = 3, also gleicher Faktor k = 3."
+   },
+   {
+    "id": "AE007",
+    "goal": 2,
+    "level": "G",
+    "type": "num",
+    "prompt": "Ein Rechteck 3 cm × 2 cm wird ähnlich vergrössert. Die lange Seite misst danach 7.5 cm. Wie breit ist das neue Rechteck? (TH S. 3)",
+    "answer": 5,
+    "tolerance": 0.01,
+    "unit": "cm",
+    "explanation": "k = 7.5 : 3 = 2.5, also Breite 2.5 · 2 cm = 5 cm."
+   },
+   {
+    "id": "AE008",
+    "goal": 2,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Die Rechtecke 10 cm × 4 cm und 15 cm × 9 cm sind ähnlich. (TH S. 3)",
+    "answer": false,
+    "explanation": "Falsch: 15 : 10 = 1.5, aber 9 : 4 = 2.25. Die Faktoren sind verschieden."
+   },
+   {
+    "id": "AE009",
+    "goal": 2,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Ein Dreieck hat die Winkel 35° und 75°. Welches Dreieck ist ähnlich dazu? (TH S. 3)",
+    "options": [
+     "Winkel 75° und 40°",
+     "Winkel 35° und 65°",
+     "Winkel 75° und 70°",
+     "Winkel 35° und 80°"
+    ],
+    "answer": 2,
+    "explanation": "Der dritte Winkel ist 180° − 35° − 75° = 70°. Nur 75° und 70° passen zu 35°, 75°, 70°."
+   },
+   {
+    "id": "AE010",
+    "goal": 2,
+    "level": "E",
+    "type": "num",
+    "prompt": "In zwei ähnlichen Dreiecken wird die Seite 4.5 cm zu 6.3 cm. Wie gross ist der Streckfaktor k? (TH S. 3)",
+    "answer": 1.4,
+    "tolerance": 0.001,
+    "unit": "",
+    "explanation": "k = Bild : Original = 6.3 : 4.5 = 1.4."
+   },
+   {
+    "id": "AE011",
+    "goal": 3,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne die Zeichen den Begriffen zu. (TH S. 4)",
+    "pairs": [
+     [
+      "Z",
+      "Streckzentrum"
+     ],
+     [
+      "k",
+      "Streckfaktor"
+     ],
+     [
+      "P′",
+      "Bildpunkt"
+     ],
+     [
+      "P",
+      "Originalpunkt"
+     ]
+    ],
+    "explanation": "Von Z aus wird gestreckt, k sagt wie stark, P′ ist das Bild von P."
+   },
+   {
+    "id": "AE012",
+    "goal": 3,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Wo liegt der Bildpunkt P′ bei einer zentrischen Streckung? (TH S. 4)",
+    "options": [
+     "auf der Senkrechten durch P",
+     "auf einem Kreis um den Punkt P",
+     "auf der Geraden durch Z und P",
+     "immer genau in der Mitte von ZP"
+    ],
+    "answer": 2,
+    "explanation": "Bildpunkte liegen immer auf der Geraden durch das Streckzentrum Z und den Originalpunkt."
+   },
+   {
+    "id": "AE013",
+    "goal": 3,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Das Streckzentrum Z bleibt bei der zentrischen Streckung an seinem Platz. (TH S. 4)",
+    "answer": true,
+    "explanation": "Richtig. Z ist der einzige feste Punkt, alle Abstände werden von Z aus gemessen."
+   },
+   {
+    "id": "AE014",
+    "goal": 3,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Fülle die Lücken. (TH S. 4)",
+    "text": "Bei der zentrischen Streckung ist {0} der feste Punkt, und {1} gibt an, wie oft man die Strecke ZP abträgt.",
+    "gaps": [
+     {
+      "options": [
+       "k",
+       "P′",
+       "Z"
+      ],
+      "answer": 2
+     },
+     {
+      "options": [
+       "Z",
+       "P",
+       "k"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Z ist das Streckzentrum, k der Streckfaktor."
+   },
+   {
+    "id": "AE015",
+    "goal": 4,
+    "level": "G",
+    "type": "num",
+    "prompt": "ZP = 3 cm und k = 2.5. Wie lang ist ZP′? (TH S. 4)",
+    "answer": 7.5,
+    "tolerance": 0.01,
+    "unit": "cm",
+    "explanation": "ZP′ = 2.5 · 3 cm = 7.5 cm."
+   },
+   {
+    "id": "AE016",
+    "goal": 4,
+    "level": "G",
+    "type": "num",
+    "prompt": "ZP = 8.4 cm und k = 0.25. Wie lang ist ZP′? (TH S. 5)",
+    "answer": 2.1,
+    "tolerance": 0.01,
+    "unit": "cm",
+    "explanation": "ZP′ = 0.25 · 8.4 cm = 2.1 cm. Das Bild ist kleiner."
+   },
+   {
+    "id": "AE017",
+    "goal": 4,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Z = (0 | 0), P = (3 | 1), k = 2. Wo liegt P′? (TH S. 4)",
+    "options": [
+     "(6 | 2)",
+     "(5 | 3)",
+     "(6 | 1)",
+     "(3 | 2)"
+    ],
+    "answer": 0,
+    "explanation": "Beide Koordinaten mal 2: (2 · 3 | 2 · 1) = (6 | 2)."
+   },
+   {
+    "id": "AE018",
+    "goal": 4,
+    "level": "G",
+    "type": "order",
+    "prompt": "Bringe die Schritte der zentrischen Streckung in die richtige Reihenfolge. (TH S. 4)",
+    "items": [
+     "Streckzentrum Z festlegen",
+     "Strahlen von Z durch die Ecken",
+     "Abstände mal k abtragen",
+     "Bildpunkte zur Figur verbinden"
+    ],
+    "explanation": "Zuerst Z, dann die Strahlen, dann mit dem Zirkel abtragen, zuletzt verbinden."
+   },
+   {
+    "id": "AE019",
+    "goal": 4,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Bei k = 0.5 liegt der Bildpunkt P′ zwischen Z und P. (TH S. 5)",
+    "answer": true,
+    "explanation": "Richtig. ZP′ ist nur halb so lang wie ZP, also liegt P′ in der Mitte."
+   },
+   {
+    "id": "AE020",
+    "goal": 4,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Z = (1 | 1), P = (4 | 3), k = 1.5. Wo liegt P′? (TH S. 5)",
+    "options": [
+     "(4.5 | 3)",
+     "(6 | 4.5)",
+     "(7 | 5)",
+     "(5.5 | 4)"
+    ],
+    "answer": 3,
+    "explanation": "Von Z aus: 1.5 · (3 | 2) = (4.5 | 3), dazu Z: (5.5 | 4)."
+   },
+   {
+    "id": "AE021",
+    "goal": 5,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was bedeutet ein negativer Streckfaktor? (TH S. 5)",
+    "options": [
+     "Bild liegt auf der Seite von P",
+     "Bild auf der anderen Seite von Z",
+     "Bild liegt zwischen Z und P",
+     "Bild wird immer kleiner als P"
+    ],
+    "answer": 1,
+    "explanation": "Bei k < 0 trägt man die Strecke auf der Gegenseite von Z ab."
+   },
+   {
+    "id": "AE022",
+    "goal": 5,
+    "level": "G",
+    "type": "num",
+    "prompt": "ZP = 4 cm und k = −0.75. Wie weit ist P′ von Z entfernt? (TH S. 5)",
+    "answer": 3,
+    "tolerance": 0.01,
+    "unit": "cm",
+    "explanation": "Abstand = |k| · ZP = 0.75 · 4 cm = 3 cm, auf der anderen Seite von Z."
+   },
+   {
+    "id": "AE023",
+    "goal": 5,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Z = (0 | 0), P = (2 | 1), k = −2. Wo liegt P′? (TH S. 5)",
+    "options": [
+     "(−4 | −2)",
+     "(4 | 2)",
+     "(−4 | 2)",
+     "(0 | −1)"
+    ],
+    "answer": 0,
+    "explanation": "Beide Koordinaten mal −2: (−4 | −2)."
+   },
+   {
+    "id": "AE024",
+    "goal": 5,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Bei k = −1 ist P′ gleich weit von Z entfernt wie P, aber auf der anderen Seite. (TH S. 5)",
+    "answer": true,
+    "explanation": "Richtig. |−1| = 1, also gleicher Abstand; das Minus heisst Gegenseite."
+   },
+   {
+    "id": "AE025",
+    "goal": 5,
+    "level": "E",
+    "type": "cloze",
+    "prompt": "Fülle die Lücken. (TH S. 5)",
+    "text": "Bei k = −0.5 liegt P′ auf der {0} Seite von Z und ist {1} so weit von Z entfernt wie P.",
+    "gaps": [
+     {
+      "options": [
+       "gleichen",
+       "oberen",
+       "anderen"
+      ],
+      "answer": 2
+     },
+     {
+      "options": [
+       "gleich",
+       "halb",
+       "doppelt"
+      ],
+      "answer": 1
+     }
+    ],
+    "explanation": "Minus: Gegenseite. |−0.5| = 0.5: halber Abstand."
+   },
+   {
+    "id": "AE026",
+    "goal": 6,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Wie findest du das Streckzentrum Z in einer Zeichnung? (TH S. 5)",
+    "options": [
+     "die Ecken A, B und C verbinden",
+     "eine Senkrechte auf AB ziehen",
+     "die Mitte von A und A′ nehmen",
+     "AA′, BB′ und CC′ verlängern"
+    ],
+    "answer": 3,
+    "explanation": "Die Geraden durch Punkt und Bildpunkt schneiden sich im Streckzentrum."
+   },
+   {
+    "id": "AE027",
+    "goal": 6,
+    "level": "G",
+    "type": "num",
+    "prompt": "ZA = 2 cm und ZA′ = 7 cm, A′ liegt auf der gleichen Seite wie A. Wie gross ist k? (TH S. 5)",
+    "answer": 3.5,
+    "tolerance": 0.001,
+    "unit": "",
+    "explanation": "k = ZA′ : ZA = 7 : 2 = 3.5."
+   },
+   {
+    "id": "AE028",
+    "goal": 6,
+    "level": "E",
+    "type": "num",
+    "prompt": "AB = 5 cm und A′B′ = 2 cm, das Bild liegt auf der gleichen Seite von Z. Wie gross ist k? (TH S. 5)",
+    "answer": 0.4,
+    "tolerance": 0.001,
+    "unit": "",
+    "explanation": "k = 2 : 5 = 0.4. Das Bild ist kleiner, also 0 < k < 1."
+   },
+   {
+    "id": "AE029",
+    "goal": 6,
+    "level": "E",
+    "type": "mc",
+    "prompt": "ZP = 3 cm und ZP′ = 4.5 cm. P′ liegt auf der anderen Seite von Z. Wie gross ist k? (TH S. 5)",
+    "options": [
+     "1.5",
+     "−1.5",
+     "0.67",
+     "−0.67"
+    ],
+    "answer": 1,
+    "explanation": "4.5 : 3 = 1.5; wegen der Gegenseite ist k = −1.5."
+   },
+   {
+    "id": "AE030",
+    "goal": 7,
+    "level": "G",
+    "type": "num",
+    "prompt": "Ein Dreieck mit a = 5 cm wird mit k = 1.6 gestreckt. Wie lang ist a′? (TH S. 6)",
+    "answer": 8,
+    "tolerance": 0.01,
+    "unit": "cm",
+    "explanation": "a′ = 1.6 · 5 cm = 8 cm."
+   },
+   {
+    "id": "AE031",
+    "goal": 7,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Ein Winkel misst 48°. Wie gross ist er nach einer Streckung mit k = 3? (TH S. 6)",
+    "options": [
+     "16°",
+     "144°",
+     "51°",
+     "48°"
+    ],
+    "answer": 3,
+    "explanation": "Winkel ändern sich beim Strecken nicht."
+   },
+   {
+    "id": "AE032",
+    "goal": 7,
+    "level": "G",
+    "type": "num",
+    "prompt": "Ein Fünfeck hat 22 cm Umfang. Es wird mit k = 1.5 gestreckt. Wie gross ist der neue Umfang? (TH S. 6)",
+    "answer": 33,
+    "tolerance": 0.01,
+    "unit": "cm",
+    "explanation": "Der Umfang ist eine Länge: 1.5 · 22 cm = 33 cm."
+   },
+   {
+    "id": "AE033",
+    "goal": 7,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Ein Dreieck hat die Seiten 5 cm, 6 cm und 8 cm. Im ähnlichen Dreieck ist die längste Seite 10 cm. Wie lang ist die kürzeste? (TH S. 6)",
+    "options": [
+     "6.25 cm",
+     "4.00 cm",
+     "7.50 cm",
+     "7.00 cm"
+    ],
+    "answer": 0,
+    "explanation": "k = 10 : 8 = 1.25, also 1.25 · 5 cm = 6.25 cm."
+   },
+   {
+    "id": "AE034",
+    "goal": 7,
+    "level": "E",
+    "type": "tf",
+    "prompt": "Ein Rechteck 6 cm × 2.5 cm wird mit k = 0.4 verkleinert. Sein Umfang ist danach 6.8 cm. (TH S. 6)",
+    "answer": true,
+    "explanation": "Richtig. u = 2 · (6 + 2.5) = 17 cm, und 0.4 · 17 cm = 6.8 cm."
+   },
+   {
+    "id": "AE063",
+    "goal": 7,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Fülle die Lücken. (TH S. 6)",
+    "text": "Bei einer Streckung mit k = 2 werden alle Seiten {0} so lang, und die Winkel bleiben {1}.",
+    "gaps": [
+     {
+      "options": [
+       "viermal",
+       "doppelt",
+       "halb"
+      ],
+      "answer": 1
+     },
+     {
+      "options": [
+       "doppelt",
+       "halb",
+       "gleich"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Längen mal k, Winkel unverändert."
+   },
+   {
+    "id": "AE035",
+    "goal": 8,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was bedeutet der Massstab 1 : 25 bei einem Modell? (TH S. 7)",
+    "options": [
+     "1 cm im Modell sind 25 m echt",
+     "25 cm im Modell sind 1 cm echt",
+     "1 cm im Modell sind 25 cm echt",
+     "1 m im Modell sind 25 cm echt"
+    ],
+    "answer": 2,
+    "explanation": "Jede echte Länge ist 25-mal so gross wie im Modell."
+   },
+   {
+    "id": "AE036",
+    "goal": 8,
+    "level": "G",
+    "type": "num",
+    "prompt": "Karte 1 : 20’000. Eine Strecke misst auf der Karte 6.5 cm. Wie lang ist sie in Wirklichkeit? (TH S. 7)",
+    "answer": 1.3,
+    "tolerance": 0.001,
+    "unit": "km",
+    "explanation": "6.5 cm · 20’000 = 130’000 cm = 1.3 km."
+   },
+   {
+    "id": "AE037",
+    "goal": 8,
+    "level": "G",
+    "type": "num",
+    "prompt": "Ein Traktormodell im Massstab 1 : 32 ist 4.5 cm hoch. Wie hoch ist der echte Traktor? (TH S. 7)",
+    "answer": 1.44,
+    "tolerance": 0.001,
+    "unit": "m",
+    "explanation": "4.5 cm · 32 = 144 cm = 1.44 m."
+   },
+   {
+    "id": "AE038",
+    "goal": 8,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Ein Weg ist 2.4 km lang. Wie lang ist er auf einer Karte 1 : 40’000? (TH S. 7)",
+    "options": [
+     "60 cm",
+     "0.6 cm",
+     "9.6 cm",
+     "6 cm"
+    ],
+    "answer": 3,
+    "explanation": "2.4 km = 240’000 cm; 240’000 : 40’000 = 6 cm."
+   },
+   {
+    "id": "AE039",
+    "goal": 8,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jedem Massstab die passende Bedeutung zu. (TH S. 7)",
+    "pairs": [
+     [
+      "1 : 100",
+      "1 cm sind 1 m"
+     ],
+     [
+      "1 : 1’000",
+      "1 cm sind 10 m"
+     ],
+     [
+      "1 : 100’000",
+      "1 cm sind 1 km"
+     ],
+     [
+      "1 : 10",
+      "1 cm sind 10 cm"
+     ]
+    ],
+    "explanation": "100 cm = 1 m, 1’000 cm = 10 m, 100’000 cm = 1 km."
+   },
+   {
+    "id": "AE040",
+    "goal": 8,
+    "level": "E",
+    "type": "num",
+    "prompt": "Auf einem Plan ist eine 8.4 m lange Wand 4.2 cm lang. Der Massstab ist 1 : n. Wie gross ist n? (TH S. 7)",
+    "answer": 200,
+    "tolerance": 0,
+    "unit": "",
+    "explanation": "8.4 m = 840 cm; 840 : 4.2 = 200, also 1 : 200."
+   },
+   {
+    "id": "AE064",
+    "goal": 8,
+    "level": "G",
+    "type": "order",
+    "prompt": "Ordne die Karten: Welche zeigt die Landschaft am grössten? Beginne mit der grössten Darstellung. (TH S. 7)",
+    "items": [
+     "1 : 5’000",
+     "1 : 20’000",
+     "1 : 100’000",
+     "1 : 200’000"
+    ],
+    "explanation": "Je kleiner die Zahl n bei 1 : n, desto grösser wird alles auf der Karte gezeichnet."
+   },
+   {
+    "id": "AE041",
+    "goal": 9,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Ein Quadrat wird mit k = 3 gestreckt. Wie viele Originalquadrate passen in das Bild? (TH S. 8)",
+    "options": [
+     "6",
+     "3",
+     "9",
+     "27"
+    ],
+    "answer": 2,
+    "explanation": "3 nebeneinander und 3 übereinander: 3 · 3 = 9."
+   },
+   {
+    "id": "AE042",
+    "goal": 9,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Verdoppelt man alle Kanten eines Würfels, wird sein Volumen doppelt so gross. (TH S. 8)",
+    "answer": false,
+    "explanation": "Falsch: Länge, Breite und Höhe verdoppeln sich, also 2 · 2 · 2 = 8-mal so gross."
+   },
+   {
+    "id": "AE043",
+    "goal": 9,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Warum wächst eine Fläche mit k²? (TH S. 8)",
+    "options": [
+     "Länge und Breite wachsen mit k",
+     "die Anzahl Ecken wächst mit k",
+     "nur die Länge wächst mit Faktor k",
+     "alle vier Winkel wachsen mit k"
+    ],
+    "answer": 0,
+    "explanation": "Fläche = Länge · Breite, und beide werden mit k multipliziert: k · k = k²."
+   },
+   {
+    "id": "AE044",
+    "goal": 9,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Fülle die Lücken. (TH S. 8)",
+    "text": "Bei k = 2 passen {0} kleine Würfel in den grossen Würfel, weil Länge, Breite und {1} je verdoppelt werden.",
+    "gaps": [
+     {
+      "options": [
+       "4",
+       "6",
+       "8"
+      ],
+      "answer": 2
+     },
+     {
+      "options": [
+       "Höhe",
+       "Winkel",
+       "Fläche"
+      ],
+      "answer": 0
+     }
+    ],
+    "explanation": "2 · 2 · 2 = 8, weil drei Längen verdoppelt werden."
+   },
+   {
+    "id": "AE045",
+    "goal": 9,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Ein Würfel wird mit k = 4 gestreckt. Wie viele Originalwürfel passen in das Bild? (TH S. 8)",
+    "options": [
+     "48",
+     "16",
+     "12",
+     "64"
+    ],
+    "answer": 3,
+    "explanation": "4 · 4 · 4 = 4³ = 64."
+   },
+   {
+    "id": "AE046",
+    "goal": 10,
+    "level": "G",
+    "type": "num",
+    "prompt": "Eine Figur hat 6 cm² Fläche. Sie wird mit k = 4 gestreckt. Wie gross ist die neue Fläche? (TH S. 8)",
+    "answer": 96,
+    "tolerance": 0.01,
+    "unit": "cm²",
+    "explanation": "A′ = 4² · 6 cm² = 16 · 6 cm² = 96 cm²."
+   },
+   {
+    "id": "AE047",
+    "goal": 10,
+    "level": "G",
+    "type": "num",
+    "prompt": "Ein Körper hat 10 cm³ Volumen. Er wird mit k = 3 gestreckt. Wie gross ist das neue Volumen? (TH S. 9)",
+    "answer": 270,
+    "tolerance": 0.01,
+    "unit": "cm³",
+    "explanation": "V′ = 3³ · 10 cm³ = 27 · 10 cm³ = 270 cm³."
+   },
+   {
+    "id": "AE048",
+    "goal": 10,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Ein Quader hat 52 cm² Oberfläche. Er wird mit k = 0.5 verkleinert. Wie gross ist die neue Oberfläche? (TH S. 9)",
+    "options": [
+     "104 cm²",
+     "13 cm²",
+     "26 cm²",
+     "6.5 cm²"
+    ],
+    "answer": 1,
+    "explanation": "O′ = 0.5² · 52 cm² = 0.25 · 52 cm² = 13 cm²."
+   },
+   {
+    "id": "AE049",
+    "goal": 10,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Ein Körper hat 1’600 cm³ Volumen und wird mit k = 0.5 verkleinert. Wie gross ist das neue Volumen? (TH S. 9)",
+    "options": [
+     "400 cm³",
+     "800 cm³",
+     "200 cm³",
+     "100 cm³"
+    ],
+    "answer": 2,
+    "explanation": "V′ = 0.5³ · 1’600 cm³ = 0.125 · 1’600 cm³ = 200 cm³."
+   },
+   {
+    "id": "AE050",
+    "goal": 10,
+    "level": "E",
+    "type": "order",
+    "prompt": "Eine Figur hat 10 cm² Fläche. Ordne die Streckungen nach der neuen Fläche, von klein nach gross. (TH S. 8)",
+    "items": [
+     "k = 0.5",
+     "k = 1.2",
+     "k = 2",
+     "k = 3.5"
+    ],
+    "explanation": "A′ = k² · 10: 2.5, 14.4, 40 und 122.5 cm²."
+   },
+   {
+    "id": "AE051",
+    "goal": 10,
+    "level": "E",
+    "type": "tf",
+    "prompt": "Eine Kugel hat 50 cm² Oberfläche. Nach einer Streckung mit k = 1.5 hat sie 112.5 cm² Oberfläche. (TH S. 9)",
+    "answer": true,
+    "explanation": "Richtig. 1.5² = 2.25, und 2.25 · 50 cm² = 112.5 cm²."
+   },
+   {
+    "id": "AE065",
+    "goal": 10,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ein Körper wird mit k = 3 gestreckt. Ordne zu. (TH S. 8)",
+    "pairs": [
+     [
+      "eine Kante",
+      "mal 3"
+     ],
+     [
+      "eine Fläche",
+      "mal 9"
+     ],
+     [
+      "das Volumen",
+      "mal 27"
+     ]
+    ],
+    "explanation": "Längen mal 3, Flächen mal 3² = 9, Volumen mal 3³ = 27."
+   },
+   {
+    "id": "AE052",
+    "goal": 11,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Eine Wand wird ähnlich doppelt so hoch und doppelt so breit gebaut. Wie viel Farbe braucht es? (TH S. 8)",
+    "options": [
+     "6-mal so viel",
+     "4-mal so viel",
+     "8-mal so viel",
+     "2-mal so viel"
+    ],
+    "answer": 1,
+    "explanation": "Farbe braucht man für die Fläche: 2² = 4."
+   },
+   {
+    "id": "AE053",
+    "goal": 11,
+    "level": "E",
+    "type": "num",
+    "prompt": "Eine Statue ist 1.8 m hoch und 270 kg schwer. Eine Kopie aus gleichem Material ist 0.6 m hoch. Wie schwer ist sie? (TH S. 9)",
+    "answer": 10,
+    "tolerance": 0.01,
+    "unit": "kg",
+    "explanation": "k = 0.6 : 1.8 = 1/3, Masse mal k³ = 1/27: 270 kg : 27 = 10 kg."
+   },
+   {
+    "id": "AE054",
+    "goal": 11,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Eine Pizza hat 30 cm Durchmesser, eine andere 45 cm. Wie viel mal so viel Pizza hat die grosse? (TH S. 8)",
+    "options": [
+     "1.50-mal",
+     "3.00-mal",
+     "3.38-mal",
+     "2.25-mal"
+    ],
+    "answer": 3,
+    "explanation": "k = 45 : 30 = 1.5, die Fläche wächst mit 1.5² = 2.25."
+   },
+   {
+    "id": "AE055",
+    "goal": 11,
+    "level": "E",
+    "type": "num",
+    "prompt": "Für die Fassade eines Modellhauses 1 : 50 braucht man 0.8 dl Farbe. Wie viele Liter braucht das echte Haus? (TH S. 8)",
+    "answer": 200,
+    "tolerance": 0.01,
+    "unit": "l",
+    "explanation": "Fläche mal 50² = 2’500: 0.8 dl · 2’500 = 2’000 dl = 200 l."
+   },
+   {
+    "id": "AE056",
+    "goal": 11,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Ein Holzmodell im Massstab 1 : 10 ist 1’000-mal leichter als das Original aus gleichem Holz. (TH S. 9)",
+    "answer": true,
+    "explanation": "Richtig. Das Volumen ändert sich mit 10³ = 1’000."
+   },
+   {
+    "id": "AE057",
+    "goal": 11,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Ein Foto 10 cm × 15 cm kostet CHF 0.60. Der Preis hängt von der Fläche ab. Wie viel kostet 20 cm × 30 cm? (TH S. 8)",
+    "options": [
+     "CHF 2.40",
+     "CHF 4.80",
+     "CHF 1.80",
+     "CHF 1.20"
+    ],
+    "answer": 0,
+    "explanation": "k = 2, Fläche mal 4: 4 · CHF 0.60 = CHF 2.40."
+   },
+   {
+    "id": "AE058",
+    "goal": 12,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Eine Fläche wird bei einer Streckung 25-mal so gross. Wie gross ist k? (TH S. 9)",
+    "options": [
+     "12.5",
+     "5",
+     "625",
+     "25"
+    ],
+    "answer": 1,
+    "explanation": "k² = 25, also k = √25 = 5."
+   },
+   {
+    "id": "AE059",
+    "goal": 12,
+    "level": "E",
+    "type": "num",
+    "prompt": "Das Volumen wird bei einer Streckung 8-mal kleiner (V′ : V = 0.125). Wie gross ist k? (TH S. 9)",
+    "answer": 0.5,
+    "tolerance": 0.001,
+    "unit": "",
+    "explanation": "k³ = 0.125, also k = 0.5, denn 0.5 · 0.5 · 0.5 = 0.125."
+   },
+   {
+    "id": "AE060",
+    "goal": 12,
+    "level": "E",
+    "type": "num",
+    "prompt": "A = 5 cm² wird zu A′ = 45 cm². Wie gross ist k (k > 0)? (TH S. 9)",
+    "answer": 3,
+    "tolerance": 0.001,
+    "unit": "",
+    "explanation": "A′ : A = 9 = k², also k = 3."
+   },
+   {
+    "id": "AE061",
+    "goal": 12,
+    "level": "E",
+    "type": "mc",
+    "prompt": "V = 4 cm³ wird zu V′ = 500 cm³. Wie gross ist k (k > 0)? (TH S. 9)",
+    "options": [
+     "11.2",
+     "5",
+     "125",
+     "25"
+    ],
+    "answer": 1,
+    "explanation": "V′ : V = 125 = k³, also k = 5."
+   },
+   {
+    "id": "AE062",
+    "goal": 12,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Wenn eine Fläche 4-mal so gross wird, ist der Streckfaktor k = 2. (TH S. 9)",
+    "answer": true,
+    "explanation": "Richtig. k² = 4, also k = 2."
+   }
+  ]
+ }
+}

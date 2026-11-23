@@ -1,0 +1,1291 @@
+{
+ "subject": "nt",
+ "status": "aktuell",
+ "quelle": "/workspace/schule/nt9-genetik-umbau/neu/src/genetik_skript.tex",
+ "topic": {
+  "id": "nt9-genetik",
+  "name": "Genetik und Gentechnik",
+  "goals": {
+   "1": "Pflanzen- und Tierzelle, Zellbestandteile, Gesamtvergrösserung",
+   "2": "46 Chromosomen in 23 Paaren, Karyogramm XX und XY",
+   "3": "Zellzyklus, Phasen der Mitose, Mitoseindex",
+   "4": "Bau der DNA, Basenpaarung, Verdopplung, DNA aus der Tomate",
+   "5": "Vom Gen über das Protein zum Merkmal, genetischer Code",
+   "6": "Gen-, Chromosomen- und Genommutation, Ursachen und Folgen",
+   "7": "Dominant, rezessiv, reinerbig, mischerbig; 1. und 2. Regel",
+   "8": "Kreuzungsschemas, 3 : 1 und 9 : 3 : 3 : 1",
+   "9": "Insulin aus Bakterien dank gleichem genetischem Code",
+   "10": "Grüne Gentechnik, Genschere CRISPR/Cas9 und PID beurteilen"
+  },
+  "questions": [
+   {
+    "id": "GE001",
+    "goal": 1,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Welche Bestandteile hat nur die Pflanzenzelle, die Tierzelle aber nicht?",
+    "options": [
+     "Zellwand, Vakuole und Chloroplasten",
+     "Zellmembran, Vakuole und Mitochondrien",
+     "Zellkern, Zellmembran und Zellplasma",
+     "Mitochondrien, Zellkern und Zellwand"
+    ],
+    "answer": 0,
+    "explanation": "Beide Zellen haben Zellmembran, Zellplasma, Mitochondrien und Zellkern. Nur Pflanzenzellen haben zusätzlich Zellwand, Vakuole und Chloroplasten."
+   },
+   {
+    "id": "GE002",
+    "goal": 1,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jedem Zellbestandteil seine Aufgabe zu.",
+    "pairs": [
+     [
+      "Zellkern",
+      "Steuerzentrale, enthält die Erbinformation"
+     ],
+     [
+      "Mitochondrien",
+      "gewinnen Energie aus Nährstoffen"
+     ],
+     [
+      "Chloroplasten",
+      "bauen mit Licht Zucker auf"
+     ],
+     [
+      "Zellmembran",
+      "lässt nur bestimmte Stoffe hinein und hinaus"
+     ]
+    ],
+    "explanation": "So steht es in der Tabelle zu M1 im Theorieteil 1.1."
+   },
+   {
+    "id": "GE003",
+    "goal": 1,
+    "level": "G",
+    "type": "num",
+    "prompt": "Ein Mikroskop hat ein Okular 15× und ein Objektiv 40×. Berechne die Gesamtvergrösserung.",
+    "answer": 600,
+    "tolerance": 0,
+    "unit": "fach",
+    "explanation": "Gesamtvergrösserung = Okular · Objektiv = 15 · 40 = 600-fach."
+   },
+   {
+    "id": "GE004",
+    "goal": 1,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Die Gesamtvergrösserung erhält man, indem man die Vergrösserungen von Okular und Objektiv addiert.",
+    "answer": false,
+    "explanation": "Falsch. Die beiden Vergrösserungen werden multipliziert, zum Beispiel 10 · 40 = 400-fach."
+   },
+   {
+    "id": "GE005",
+    "goal": 1,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Rote Blutzellen des Menschen haben keinen Zellkern.",
+    "answer": true,
+    "explanation": "Richtig. Rote Blutzellen sind die Ausnahme: Sie haben keinen Zellkern."
+   },
+   {
+    "id": "GE006",
+    "goal": 1,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze.",
+    "text": "Pflanzenzellen erhalten ihre feste Form durch die {0}. In den {1} läuft die Fotosynthese ab.",
+    "gaps": [
+     {
+      "options": [
+       "Zellmembran",
+       "Zellwand",
+       "Vakuole"
+      ],
+      "answer": 1
+     },
+     {
+      "options": [
+       "Zellkernen",
+       "Mitochondrien",
+       "Chloroplasten"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Die Zellwand aus Zellulose gibt Form und Halt. In den Chloroplasten wird mit Licht Zucker aufgebaut."
+   },
+   {
+    "id": "GE007",
+    "goal": 1,
+    "level": "E",
+    "type": "num",
+    "prompt": "Eine Zelle ist 0.02 mm gross. Du betrachtest sie mit Okular 10× und Objektiv 40×. Wie gross erscheint sie dir (in mm)?",
+    "answer": 8.0,
+    "tolerance": 0.05,
+    "unit": "mm",
+    "explanation": "Gesamtvergrösserung 10 · 40 = 400-fach; 0.02 mm · 400 = 8 mm."
+   },
+   {
+    "id": "GE008",
+    "goal": 1,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Du hast mit dem Objektiv 10× scharf gestellt und wechselst zum Objektiv 40×. Wie stellst du nun scharf?",
+    "options": [
+     "Durch Wechseln auf ein anderes Okular",
+     "Nur noch mit dem Feintrieb nachstellen",
+     "Mit der Blende unter dem Tisch regeln",
+     "Zuerst wieder mit dem Grobtrieb drehen"
+    ],
+    "answer": 1,
+    "explanation": "Man beginnt mit dem kleinsten Objektiv und dem Grobtrieb. Nach dem Wechsel zum grösseren Objektiv benutzt man nur noch den Feintrieb."
+   },
+   {
+    "id": "GE009",
+    "goal": 2,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Wie viele Chromosomen hat eine Hautzelle des Menschen?",
+    "options": [
+     "46, in 23 Paaren",
+     "92, in 46 Paaren",
+     "23, ohne Paare",
+     "48, in 24 Paaren"
+    ],
+    "answer": 0,
+    "explanation": "Fast jede Körperzelle des Menschen hat 46 Chromosomen, die 23 Paare bilden."
+   },
+   {
+    "id": "GE010",
+    "goal": 2,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Wie viele Chromosomen hat eine Spermienzelle des Menschen?",
+    "options": [
+     "46",
+     "92",
+     "22",
+     "23"
+    ],
+    "answer": 3,
+    "explanation": "Ei- und Spermienzellen haben nur einen einfachen Satz von 23 Chromosomen."
+   },
+   {
+    "id": "GE011",
+    "goal": 2,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Eine Muskelzelle enthält nur die Gene, die für Muskeln gebraucht werden.",
+    "answer": false,
+    "explanation": "Falsch. Jede Körperzelle enthält die vollständige Erbinformation. Eine Muskelzelle benutzt aber andere Teile davon als eine Hautzelle (Differenzierung)."
+   },
+   {
+    "id": "GE012",
+    "goal": 2,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Von jedem Chromosomenpaar stammt ein Chromosom von der Mutter und eines vom Vater.",
+    "answer": true,
+    "explanation": "Richtig. Die Eizelle bringt 23, das Spermium 23 Chromosomen mit."
+   },
+   {
+    "id": "GE013",
+    "goal": 2,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jedem Begriff die passende Erklärung zu.",
+    "pairs": [
+     [
+      "Karyogramm",
+      "nach Grösse geordnete Chromosomen einer Zelle"
+     ],
+     [
+      "Geschlechtschromosomen",
+      "das 23. Paar, XX oder XY"
+     ],
+     [
+      "Differenzierung",
+      "Zellen benutzen verschiedene Teile des Bauplans"
+     ],
+     [
+      "Chromosom",
+      "DNA-Faden, um Eiweisse gewickelt"
+     ]
+    ],
+    "explanation": "Diese Begriffe stehen im Theorieteil 1.2."
+   },
+   {
+    "id": "GE014",
+    "goal": 2,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze.",
+    "text": "Frauen haben die Geschlechtschromosomen {0}, Männer {1}.",
+    "gaps": [
+     {
+      "options": [
+       "XX",
+       "XY",
+       "YY"
+      ],
+      "answer": 0
+     },
+     {
+      "options": [
+       "XX",
+       "YY",
+       "XY"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Frauen haben zwei X-Chromosomen, Männer ein X- und ein kleines Y-Chromosom."
+   },
+   {
+    "id": "GE015",
+    "goal": 2,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Ein Karyogramm zeigt 22 Chromosomenpaare, dazu ein grosses und ein kleines Geschlechtschromosom. Von welcher Zelle stammt es?",
+    "options": [
+     "Körperzelle einer Frau",
+     "Eizelle einer Frau",
+     "Spermienzelle eines Mannes",
+     "Körperzelle eines Mannes"
+    ],
+    "answer": 3,
+    "explanation": "46 Chromosomen in Paaren: eine Körperzelle. Ein grosses X und ein kleines Y: ein Mann. Ei- und Spermienzellen hätten nur 23 Chromosomen."
+   },
+   {
+    "id": "GE016",
+    "goal": 2,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Katzen haben 38, Menschen 46 Chromosomen in jeder Körperzelle. Was folgt daraus?",
+    "options": [
+     "Katzen haben darum weniger Merkmale als der Mensch.",
+     "Katzenzellen sind darum kleiner als Menschenzellen.",
+     "Die Zahl sagt nichts über die Entwicklungshöhe aus.",
+     "Der Mensch ist darum höher entwickelt als die Katze."
+    ],
+    "answer": 2,
+    "explanation": "Die Chromosomenzahl sagt nichts darüber aus, wie «hoch entwickelt» ein Lebewesen ist. Wichtig ist, dass sie bei allen Körperzellen einer Art gleich bleibt."
+   },
+   {
+    "id": "GE017",
+    "goal": 3,
+    "level": "G",
+    "type": "order",
+    "prompt": "Ordne die Phasen der Mitose.",
+    "items": [
+     "Prophase",
+     "Metaphase",
+     "Anaphase",
+     "Telophase"
+    ],
+    "explanation": "Die Mitose läuft in vier Phasen ab: Prophase, Metaphase, Anaphase, Telophase."
+   },
+   {
+    "id": "GE018",
+    "goal": 3,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jeder Phase zu, was geschieht.",
+    "pairs": [
+     [
+      "Prophase",
+      "Chromosomen werden kurz und dick, die Kernhülle löst sich auf"
+     ],
+     [
+      "Metaphase",
+      "Chromosomen reihen sich in der Mitte der Zelle auf"
+     ],
+     [
+      "Anaphase",
+      "Chromatiden werden zu den Zellpolen gezogen"
+     ],
+     [
+      "Telophase",
+      "neue Kernhüllen bilden sich, die Zelle schnürt sich durch"
+     ]
+    ],
+    "explanation": "So ist es in M3 im Theorieteil 2.1 beschrieben."
+   },
+   {
+    "id": "GE019",
+    "goal": 3,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was geschieht im Zellzyklus direkt vor der Mitose?",
+    "options": [
+     "Die Chromosomen werden halbiert.",
+     "Die DNA wird verdoppelt.",
+     "Die Kernhülle wird verdoppelt.",
+     "Die Zellwand wird aufgelöst."
+    ],
+    "answer": 1,
+    "explanation": "Zellzyklus: Wachstum → Verdopplung der DNA → Mitose → Zellteilung."
+   },
+   {
+    "id": "GE020",
+    "goal": 3,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Nach der Mitose hat jede Tochterzelle des Menschen 23 Chromosomen.",
+    "answer": false,
+    "explanation": "Falsch. Beide Tochterzellen erhalten dieselbe Erbinformation, also wieder 46 Chromosomen."
+   },
+   {
+    "id": "GE021",
+    "goal": 3,
+    "level": "G",
+    "type": "num",
+    "prompt": "In einem Ausschnitt einer Wurzelspitze zählst du 150 Zellen. 9 davon sind in Mitose. Berechne den Mitoseindex.",
+    "answer": 6.0,
+    "tolerance": 0.05,
+    "unit": "%",
+    "explanation": "Mitoseindex = 9 : 150 · 100 % = 6 %."
+   },
+   {
+    "id": "GE022",
+    "goal": 3,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze.",
+    "text": "Ein verdoppeltes Chromosom besteht aus zwei gleichen {0}. In der {1} werden sie getrennt.",
+    "gaps": [
+     {
+      "options": [
+       "Zellkernen",
+       "Chromatiden",
+       "Basenpaaren"
+      ],
+      "answer": 1
+     },
+     {
+      "options": [
+       "Anaphase",
+       "Metaphase",
+       "Prophase"
+      ],
+      "answer": 0
+     }
+    ],
+    "explanation": "Ein 2-Chromatid-Chromosom besteht aus zwei gleichen Fäden. In der Anaphase werden sie zu den Zellpolen gezogen."
+   },
+   {
+    "id": "GE023",
+    "goal": 3,
+    "level": "E",
+    "type": "num",
+    "prompt": "In einer Gewebeprobe mit 650 Zellen beträgt der Mitoseindex 4 %. Wie viele Zellen sind in Mitose?",
+    "answer": 26.0,
+    "tolerance": 0,
+    "unit": "Zellen",
+    "explanation": "4 % von 650 Zellen: 650 · 0.04 = 26 Zellen."
+   },
+   {
+    "id": "GE024",
+    "goal": 3,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Warum findet man in der Wurzelspitze einer Zwiebel besonders viele Zellen in Mitose?",
+    "options": [
+     "Weil die Wurzel dort wächst.",
+     "Weil dort das meiste Licht ist.",
+     "Weil die Zellen dort absterben.",
+     "Weil dort keine DNA nötig ist."
+    ],
+    "answer": 0,
+    "explanation": "In der Wurzelspitze teilen sich Zellen besonders oft, weil die Wurzel dort wächst."
+   },
+   {
+    "id": "GE025",
+    "goal": 4,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Welche Basen paaren in der DNA miteinander?",
+    "options": [
+     "A mit C, G mit T",
+     "A mit T, G mit C",
+     "A mit A, G mit G",
+     "A mit G, T mit C"
+    ],
+    "answer": 1,
+    "explanation": "Basenpaarung: Adenin paart immer mit Thymin, Guanin immer mit Cytosin."
+   },
+   {
+    "id": "GE026",
+    "goal": 4,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Strang 1 lautet TGCAAG. Wie lautet Strang 2?",
+    "options": [
+     "TGCAAG",
+     "GTACCT",
+     "CATGGA",
+     "ACGTTC"
+    ],
+    "answer": 3,
+    "explanation": "Zu T gehört A, zu G gehört C, zu C gehört G, zu A gehört T: ACGTTC."
+   },
+   {
+    "id": "GE027",
+    "goal": 4,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jedem Begriff die passende Erklärung zu.",
+    "pairs": [
+     [
+      "Doppelhelix",
+      "zu einer Schraube verdrehte Leiter aus zwei Strängen"
+     ],
+     [
+      "Basenpaarung",
+      "A paart mit T, G paart mit C"
+     ],
+     [
+      "DNA-Baustein",
+      "Zucker, Phosphorsäure-Rest und eine Base"
+     ],
+     [
+      "Rückgrat eines Strangs",
+      "Zucker und Phosphorsäure"
+     ]
+    ],
+    "explanation": "Diese Begriffe stehen im Theorieteil 3.1."
+   },
+   {
+    "id": "GE028",
+    "goal": 4,
+    "level": "G",
+    "type": "order",
+    "prompt": "Ordne die Schritte des Versuchs «DNA aus einer Tomate».",
+    "items": [
+     "Tomate klein schneiden und in den Mörser geben",
+     "Puffer dazugiessen und zerstampfen",
+     "Brei durch den Kaffeefilter giessen",
+     "Eiskalten Brennsprit dazulaufen lassen",
+     "Die weissen Fäden aufwickeln"
+    ],
+    "explanation": "So steht es in der Durchführung von Protokoll V3."
+   },
+   {
+    "id": "GE029",
+    "goal": 4,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Im Tomaten-Versuch erkennt man mit blossem Auge einzelne DNA-Stränge.",
+    "answer": false,
+    "explanation": "Falsch. Der weisse Knäuel besteht aus Millionen von DNA-Fäden. Ein einzelner Strang ist viel zu dünn."
+   },
+   {
+    "id": "GE030",
+    "goal": 4,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze.",
+    "text": "Bei der Verdopplung dient jeder alte Strang als {0}. Jedes neue DNA-Molekül besteht aus einem {1} und einem neuen Strang.",
+    "gaps": [
+     {
+      "options": [
+       "Hülle",
+       "Schere",
+       "Vorlage"
+      ],
+      "answer": 2
+     },
+     {
+      "options": [
+       "fremden",
+       "leeren",
+       "alten"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Die Basenpaarung bestimmt, welche Bausteine sich anlagern. So entstehen zwei gleiche DNA-Moleküle mit je einem alten und einem neuen Strang."
+   },
+   {
+    "id": "GE031",
+    "goal": 4,
+    "level": "E",
+    "type": "num",
+    "prompt": "In einer DNA-Probe sind 30 % aller Basen Guanin (G). Wie viel Prozent sind Adenin (A)?",
+    "answer": 20,
+    "tolerance": 0,
+    "unit": "%",
+    "explanation": "G = C = 30 %, zusammen 60 %. Für A und T bleiben 40 %, und A = T, also A = 20 %."
+   },
+   {
+    "id": "GE032",
+    "goal": 4,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Wozu dient das Spülmittel im Puffer beim Tomaten-Versuch?",
+    "options": [
+     "Es färbt die DNA weiss, damit man sie sieht.",
+     "Es lässt die DNA als weisse Fäden ausfallen.",
+     "Es trennt die beiden Stränge der DNA-Leiter.",
+     "Es löst die Hüllen der Zellen und Kerne."
+    ],
+    "answer": 3,
+    "explanation": "Das Spülmittel löst die Hüllen der Zellen und Zellkerne. Salz und kalter Alkohol lassen die DNA ausfallen."
+   },
+   {
+    "id": "GE033",
+    "goal": 5,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was ist ein Gen?",
+    "options": [
+     "Ein ganzes Chromosom mit vielen Merkmalen",
+     "Ein DNA-Abschnitt mit der Bauanleitung für ein Protein",
+     "Ein Protein, das die DNA im Zellkern kopiert",
+     "Eine Aminosäure, die ein Merkmal bewirkt"
+    ],
+    "answer": 1,
+    "explanation": "Ein Gen ist ein Abschnitt der DNA, der die Bauanleitung für ein Protein enthält."
+   },
+   {
+    "id": "GE034",
+    "goal": 5,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Wie viele Basen der DNA bestimmen eine Aminosäure?",
+    "options": [
+     "3",
+     "4",
+     "20",
+     "2"
+    ],
+    "answer": 0,
+    "explanation": "Je drei Basen (ein Triplett) stehen für eine Aminosäure. 20 ist die Zahl der verschiedenen Aminosäuren."
+   },
+   {
+    "id": "GE035",
+    "goal": 5,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Das Triplett TAG bedeutet Stopp.",
+    "answer": true,
+    "explanation": "Richtig. TAA, TAG und TGA bedeuten Stopp, ATG bedeutet Start."
+   },
+   {
+    "id": "GE036",
+    "goal": 5,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Für jede Aminosäure gibt es genau ein Triplett.",
+    "answer": false,
+    "explanation": "Falsch. Für viele Aminosäuren gibt es mehrere Tripletts, für Glycin zum Beispiel vier."
+   },
+   {
+    "id": "GE037",
+    "goal": 5,
+    "level": "G",
+    "type": "match",
+    "prompt": "Vergleiche die Zelle mit einer Küche. Ordne zu.",
+    "pairs": [
+     [
+      "Kochbuch",
+      "DNA"
+     ],
+     [
+      "Rezept",
+      "Gen"
+     ],
+     [
+      "abgeschriebenes Rezept",
+      "Abschrift (mRNA) des Gens"
+     ],
+     [
+      "Kuchen",
+      "Protein"
+     ]
+    ],
+    "explanation": "Die DNA enthält viele Gene wie ein Kochbuch viele Rezepte. Die Abschrift (mRNA) des Gens gelangt ins Zellplasma, dort entsteht das Protein."
+   },
+   {
+    "id": "GE038",
+    "goal": 5,
+    "level": "G",
+    "type": "order",
+    "prompt": "Ordne den Weg vom Gen zur roten Blüte.",
+    "items": [
+     "Im Zellkern liegt das Gen für ein Enzym.",
+     "Eine Abschrift (mRNA) des Gens gelangt ins Zellplasma.",
+     "Aminosäuren werden zum Enzym verknüpft.",
+     "Das Enzym wandelt einen farblosen Stoff in roten Farbstoff um.",
+     "Der Farbstoff lagert sich in die Blütenblätter ein."
+    ],
+    "explanation": "Gen → Abschrift (mRNA) → Protein (Enzym) → Farbstoff → Merkmal rote Blüte."
+   },
+   {
+    "id": "GE039",
+    "goal": 5,
+    "level": "E",
+    "type": "num",
+    "prompt": "Ein Protein besteht aus 150 Aminosäuren. Wie viele Basen braucht der Genabschnitt dafür, ohne das Stopp-Triplett?",
+    "answer": 450,
+    "tolerance": 0,
+    "unit": "Basen",
+    "explanation": "Jede Aminosäure braucht ein Triplett aus 3 Basen: 150 · 3 = 450 Basen."
+   },
+   {
+    "id": "GE040",
+    "goal": 5,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Bei einer Pflanze funktioniert das Enzym nicht, das den roten Blütenfarbstoff bildet. Welche Blütenfarbe erwartest du?",
+    "options": [
+     "dunkelrot",
+     "rot",
+     "rot gefleckt",
+     "weiss"
+    ],
+    "answer": 3,
+    "explanation": "Ohne funktionierendes Enzym entsteht kein roter Farbstoff. Die Blüte bleibt weiss."
+   },
+   {
+    "id": "GE041",
+    "goal": 6,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jedem Beispiel die Art der Mutation zu.",
+    "pairs": [
+     [
+      "Eine einzige Base im Hämoglobin-Gen ist verändert.",
+      "Genmutation"
+     ],
+     [
+      "Ein Stück eines Chromosoms ist vertauscht.",
+      "Chromosomenmutation"
+     ],
+     [
+      "Eine Zelle hat drei Chromosomen 21.",
+      "Genommutation"
+     ]
+    ],
+    "explanation": "Gen-, Chromosomen- und Genommutation unterscheiden sich in der Grösse der Veränderung."
+   },
+   {
+    "id": "GE042",
+    "goal": 6,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was ist ein Mutagen?",
+    "options": [
+     "Ein Stoff oder eine Strahlung, die Mutationen auslöst",
+     "Eine Zelle, die durch eine Mutation entstanden ist",
+     "Ein Enzym, das Fehler in der DNA wieder repariert",
+     "Ein Gen, das den Körper vor Mutationen schützt"
+    ],
+    "answer": 0,
+    "explanation": "Mutagene lösen Mutationen aus, zum Beispiel UV-Strahlung, Röntgenstrahlung oder Stoffe im Zigarettenrauch."
+   },
+   {
+    "id": "GE043",
+    "goal": 6,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Eine Mutation in einer Hautzelle wird an die Kinder vererbt.",
+    "answer": false,
+    "explanation": "Falsch. Mutationen in Körperzellen betreffen nur diese Person. Vererbt werden nur Mutationen in Ei- oder Spermienzellen."
+   },
+   {
+    "id": "GE044",
+    "goal": 6,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Mutationen können schaden, nützen oder ohne Wirkung bleiben.",
+    "answer": true,
+    "explanation": "Richtig. Ein Beispiel für Nutzen: Gartenerdbeeren tragen dank mehr Chromosomensätzen grössere Früchte."
+   },
+   {
+    "id": "GE045",
+    "goal": 6,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Wie viele Chromosomen hat eine Körperzelle eines Menschen mit Trisomie 21?",
+    "options": [
+     "69",
+     "46",
+     "47",
+     "45"
+    ],
+    "answer": 2,
+    "explanation": "Das Chromosom 21 ist dreimal statt zweimal vorhanden: 46 + 1 = 47."
+   },
+   {
+    "id": "GE046",
+    "goal": 6,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze.",
+    "text": "Bei der Sichelzellanämie ist im Gen für den roten Blutfarbstoff eine einzige {0} verändert. Die roten Blutzellen werden {1}.",
+    "gaps": [
+     {
+      "options": [
+       "Kette",
+       "Base",
+       "Zelle"
+      ],
+      "answer": 1
+     },
+     {
+      "options": [
+       "kugelförmig",
+       "farblos",
+       "sichelförmig"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Eine veränderte Base führt zu einer falschen Aminosäure. Bei Sauerstoffmangel werden die roten Blutzellen sichelförmig."
+   },
+   {
+    "id": "GE047",
+    "goal": 6,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Warum ist das Sichelzell-Gen in Malariagebieten Afrikas häufig?",
+    "options": [
+     "Wer es nur einmal hat, erkrankt seltener schwer an Malaria.",
+     "Die Malaria-Erreger lösen genau diese Mutation direkt aus.",
+     "Mücken stechen Menschen mit diesem Gen nie in die Haut.",
+     "Wer es von beiden Eltern hat, ist vor jeder Krankheit sicher."
+    ],
+    "answer": 0,
+    "explanation": "Wer das Gen nur von einem Elternteil erbt, ist meist gesund und erkrankt seltener schwer an Malaria. Darum ist die Mutation dort häufig."
+   },
+   {
+    "id": "GE048",
+    "goal": 6,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Eine Base wird so verändert, dass das Triplett dieselbe Aminosäure codiert. Was folgt daraus?",
+    "options": [
+     "Das Protein wird doppelt so lang.",
+     "Die Mutation bleibt ohne Wirkung.",
+     "Die Chromosomenzahl ändert sich.",
+     "Die Zelle teilt sich nicht mehr."
+    ],
+    "answer": 1,
+    "explanation": "Weil mehrere Tripletts dieselbe Aminosäure codieren, entsteht dasselbe Protein. Die Mutation hat keine Wirkung."
+   },
+   {
+    "id": "GE049",
+    "goal": 7,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jedem Begriff die passende Erklärung zu.",
+    "pairs": [
+     [
+      "dominant",
+      "setzt sich im Erscheinungsbild durch"
+     ],
+     [
+      "rezessiv",
+      "wird bei Gg überdeckt"
+     ],
+     [
+      "reinerbig",
+      "zwei gleiche Genvarianten"
+     ],
+     [
+      "mischerbig",
+      "zwei verschiedene Genvarianten"
+     ]
+    ],
+    "explanation": "Dominante Varianten schreibt man gross, rezessive klein. GG und gg sind reinerbig, Gg ist mischerbig."
+   },
+   {
+    "id": "GE050",
+    "goal": 7,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Bei Erbsen ist gelb (G) dominant über grün (g). Welche Erbbilder ergeben gelbe Samen?",
+    "options": [
+     "nur GG",
+     "GG und Gg",
+     "nur Gg",
+     "Gg und gg"
+    ],
+    "answer": 1,
+    "explanation": "G überdeckt g. Darum sind GG und Gg gelb, nur gg ist grün."
+   },
+   {
+    "id": "GE051",
+    "goal": 7,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Eine gelbe Erbse kann mischerbig sein.",
+    "answer": true,
+    "explanation": "Richtig. Gg ist gelb, weil G dominant ist."
+   },
+   {
+    "id": "GE052",
+    "goal": 7,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Eine grüne Erbse kann mischerbig sein.",
+    "answer": false,
+    "explanation": "Falsch. Grün ist rezessiv und zeigt sich nur bei gg, also reinerbig."
+   },
+   {
+    "id": "GE053",
+    "goal": 7,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was sagt die 1. Mendel’sche Regel?",
+    "options": [
+     "Reinerbige Eltern mit verschiedenen Ausprägungen haben gleiche Nachkommen.",
+     "Rezessive Ausprägungen verschwinden nach einer Kreuzung für immer.",
+     "Zwei Merkmale werden unabhängig voneinander an Nachkommen vererbt.",
+     "Mischerbige Eltern haben Nachkommen im Verhältnis von drei zu eins."
+    ],
+    "answer": 0,
+    "explanation": "1. Regel (Uniformitätsregel): Kreuzt man zwei reinerbige Eltern mit verschiedenen Ausprägungen, sind alle Nachkommen gleich."
+   },
+   {
+    "id": "GE054",
+    "goal": 7,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze.",
+    "text": "Das Erbbild heisst auch {0}, das Erscheinungsbild heisst {1}.",
+    "gaps": [
+     {
+      "options": [
+       "Triplett",
+       "Genotyp",
+       "Phänotyp"
+      ],
+      "answer": 1
+     },
+     {
+      "options": [
+       "Triplett",
+       "Genotyp",
+       "Phänotyp"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Erbbild (Genotyp): welche Genvarianten vorhanden sind. Erscheinungsbild (Phänotyp): was man sieht."
+   },
+   {
+    "id": "GE055",
+    "goal": 7,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Bei Katzen ist einfarbiges Fell (S) dominant über scheckiges (s). Eine einfarbige Katze bekommt mit einem scheckigen Kater auch scheckige Junge. Welches Erbbild hat die Katze?",
+    "options": [
+     "SS, reinerbig",
+     "ss, reinerbig",
+     "Ss, reinerbig",
+     "Ss, mischerbig"
+    ],
+    "answer": 3,
+    "explanation": "Scheckige Junge sind ss und brauchen von beiden Eltern ein s. Die einfarbige Mutter muss also Ss sein, also mischerbig."
+   },
+   {
+    "id": "GE056",
+    "goal": 7,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Warum taucht grün in der 2. Nachkommengeneration wieder auf?",
+    "options": [
+     "Gelbe Samen werden mit der Zeit langsam grün.",
+     "Die Genvariante g entstand neu durch Mutation.",
+     "Die Genvariante g war bei Gg nur überdeckt.",
+     "Fremder Pollen brachte grün von aussen hinzu."
+    ],
+    "answer": 2,
+    "explanation": "Die Nachkommen Gg tragen g, es ist nur überdeckt. Kreuzt man sie, erhält ein Viertel zweimal g (gg) und ist wieder grün."
+   },
+   {
+    "id": "GE057",
+    "goal": 8,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Gg × Gg: Welches Verhältnis gelb : grün erwartest du?",
+    "options": [
+     "2 : 1",
+     "3 : 1",
+     "1 : 3",
+     "1 : 1"
+    ],
+    "answer": 1,
+    "explanation": "Kreuzungsschema: GG, Gg, Gg, gg. Drei gelb, eines grün."
+   },
+   {
+    "id": "GE058",
+    "goal": 8,
+    "level": "G",
+    "type": "num",
+    "prompt": "Wie viele Felder hat das Kreuzungsschema GgRr × GgRr?",
+    "answer": 16,
+    "tolerance": 0,
+    "unit": "Felder",
+    "explanation": "Jede Pflanze bildet vier Sorten Keimzellen (GR, Gr, gR, gr): 4 · 4 = 16 Felder."
+   },
+   {
+    "id": "GE059",
+    "goal": 8,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Bei Gg × Gg ist voraussichtlich ein Viertel der Nachkommen reinerbig grün.",
+    "answer": true,
+    "explanation": "Richtig. Eines von vier Feldern ist gg."
+   },
+   {
+    "id": "GE060",
+    "goal": 8,
+    "level": "G",
+    "type": "num",
+    "prompt": "Zwei mischerbige Katzen (Ss) bekommen zusammen 12 Junge. Wie viele davon sind voraussichtlich scheckig (ss)?",
+    "answer": 3,
+    "tolerance": 0,
+    "unit": "Junge",
+    "explanation": "Ss × Ss ergibt 3 einfarbig : 1 scheckig. Ein Viertel von 12 ist 3."
+   },
+   {
+    "id": "GE061",
+    "goal": 8,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze das Verhältnis der 3. Mendel’schen Regel.",
+    "text": "{0} gelb-rund : {1} gelb-kantig : {2} grün-rund : {3} grün-kantig",
+    "gaps": [
+     {
+      "options": [
+       "9",
+       "1",
+       "3"
+      ],
+      "answer": 0
+     },
+     {
+      "options": [
+       "1",
+       "9",
+       "3"
+      ],
+      "answer": 2
+     },
+     {
+      "options": [
+       "1",
+       "3",
+       "9"
+      ],
+      "answer": 1
+     },
+     {
+      "options": [
+       "3",
+       "9",
+       "1"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "3. Regel: Bei zwei Merkmalen ergibt sich 9 : 3 : 3 : 1."
+   },
+   {
+    "id": "GE062",
+    "goal": 8,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jeder Kreuzung das erwartete Ergebnis zu.",
+    "pairs": [
+     [
+      "GG × gg",
+      "alle Nachkommen gelb"
+     ],
+     [
+      "Gg × Gg",
+      "3 gelb : 1 grün"
+     ],
+     [
+      "gg × gg",
+      "alle Nachkommen grün"
+     ],
+     [
+      "GgRr × GgRr",
+      "9 : 3 : 3 : 1"
+     ]
+    ],
+    "explanation": "Die Ergebnisse folgen aus den Kreuzungsschemas."
+   },
+   {
+    "id": "GE063",
+    "goal": 8,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Gg × gg: Welches Verhältnis gelb : grün erwartest du?",
+    "options": [
+     "3 : 1",
+     "1 : 1",
+     "alle gelb",
+     "1 : 3"
+    ],
+    "answer": 1,
+    "explanation": "Kreuzungsschema: Gg, Gg, gg, gg. Zwei gelb, zwei grün, also 1 : 1."
+   },
+   {
+    "id": "GE064",
+    "goal": 8,
+    "level": "E",
+    "type": "num",
+    "prompt": "Mendel zählte 787 lange und 277 kurze Pflanzen. Berechne das Verhältnis lang : kurz = x : 1. Gib x auf zwei Dezimalen an.",
+    "answer": 2.8412,
+    "tolerance": 0.01,
+    "unit": ": 1",
+    "explanation": "787 : 277 ≈ 2.84, also etwa 2.84 : 1, nahe bei 3 : 1."
+   },
+   {
+    "id": "GE065",
+    "goal": 9,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was ist ein Plasmid?",
+    "options": [
+     "Ein Stahltank zur Vermehrung",
+     "Ein Enzym, das DNA zerschneidet",
+     "Ein kleiner DNA-Ring in Bakterien",
+     "Ein Hormon aus der Bauchspeicheldrüse"
+    ],
+    "answer": 2,
+    "explanation": "Ein Plasmid ist ein kleiner, ringförmiger DNA-Abschnitt in Bakterien, zusätzlich zum grossen Bakterien-Chromosom."
+   },
+   {
+    "id": "GE066",
+    "goal": 9,
+    "level": "G",
+    "type": "order",
+    "prompt": "Ordne die Schritte der Insulin-Herstellung.",
+    "items": [
+     "Das Insulin-Gen wird aus einer menschlichen Zelle geschnitten.",
+     "Das Insulin-Gen wird in ein geöffnetes Plasmid eingebaut.",
+     "Das Plasmid mit dem Insulin-Gen wird in ein Bakterium gebracht.",
+     "Die Bakterien vermehren sich im Fermenter und bilden Insulin.",
+     "Das Insulin wird aus dem Fermenter gewonnen."
+    ],
+    "explanation": "So zeigt es M2 im Theorieteil 7.1."
+   },
+   {
+    "id": "GE067",
+    "goal": 9,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Bakterien können das menschliche Insulin-Gen lesen, weil der genetische Code bei Bakterien und Menschen gleich ist.",
+    "answer": true,
+    "explanation": "Richtig. Darum entsteht im Bakterium genau dasselbe Insulin wie im menschlichen Körper."
+   },
+   {
+    "id": "GE068",
+    "goal": 9,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Menschen mit Diabetes Typ 1 bilden zu viel Insulin.",
+    "answer": false,
+    "explanation": "Falsch. Sie bilden kein Insulin und müssen es spritzen."
+   },
+   {
+    "id": "GE069",
+    "goal": 9,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Wozu dient ein Fermenter?",
+    "options": [
+     "Darin werden Schweine für Insulin gehalten.",
+     "Darin wird Zucker aus dem Blut entfernt.",
+     "Darin vermehren sich die Bakterien rasch.",
+     "Darin wird das Gen aus dem Plasmid geschnitten."
+    ],
+    "answer": 2,
+    "explanation": "In grossen Stahltanks (Fermentern) vermehren sich die Bakterien rasch und bilden Insulin."
+   },
+   {
+    "id": "GE070",
+    "goal": 9,
+    "level": "G",
+    "type": "cloze",
+    "prompt": "Ergänze.",
+    "text": "Seit {0} stellen Bakterien menschliches Insulin her. Früher gewann man es aus den Bauchspeicheldrüsen von {1}.",
+    "gaps": [
+     {
+      "options": [
+       "1982",
+       "2012",
+       "1953"
+      ],
+      "answer": 0
+     },
+     {
+      "options": [
+       "Schafen und Ziegen",
+       "Hühnern und Enten",
+       "Schweinen und Rindern"
+      ],
+      "answer": 2
+     }
+    ],
+    "explanation": "Seit 1982 gibt es Insulin aus Bakterien. Vorher stammte es aus Bauchspeicheldrüsen von Schweinen und Rindern."
+   },
+   {
+    "id": "GE071",
+    "goal": 9,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Was ist ein Vorteil von Insulin aus Bakterien gegenüber tierischem Insulin?",
+    "options": [
+     "Es heilt den Diabetes Typ 1 für immer.",
+     "Es wirkt ohne Spritze direkt über die Haut.",
+     "Es enthält zusätzlich nützliche Bakterien-Gene.",
+     "Es ist genau gleich gebaut wie menschliches Insulin."
+    ],
+    "answer": 3,
+    "explanation": "Es ist genau gleich gebaut wie menschliches Insulin und darum gut verträglich. Es lässt sich in beliebiger Menge herstellen."
+   },
+   {
+    "id": "GE072",
+    "goal": 9,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Das Triplett GGC bedeutet beim Menschen Glycin. Was bedeutet GGC im Bakterium?",
+    "options": [
+     "Immer das Startsignal",
+     "Immer das Stoppsignal",
+     "Ebenfalls Glycin",
+     "Eine andere Aminosäure"
+    ],
+    "answer": 2,
+    "explanation": "Der genetische Code ist bei Bakterien und Menschen gleich: GGC bedeutet bei beiden Glycin."
+   },
+   {
+    "id": "GE073",
+    "goal": 10,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was ist in der Schweiz bis Ende 2030 verboten?",
+    "options": [
+     "Die Herstellung von Insulin mit gentechnisch veränderten Bakterien",
+     "Jede Forschung mit gentechnisch veränderten Pflanzen im Labor",
+     "Der Anbau gentechnisch veränderter Pflanzen in der Landwirtschaft",
+     "Die Untersuchung von Embryonen bei schweren Erbkrankheiten"
+    ],
+    "answer": 2,
+    "explanation": "Das Moratorium verbietet den Anbau gentechnisch veränderter Pflanzen in der Landwirtschaft bis 31. 12. 2030. Forschungsversuche mit Bewilligung sind erlaubt."
+   },
+   {
+    "id": "GE074",
+    "goal": 10,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Was macht das Protein Cas9 bei der Genschere?",
+    "options": [
+     "Es schneidet beide DNA-Stränge an der gewählten Stelle durch.",
+     "Es kopiert die ganze DNA vor jeder einzelnen Zellteilung.",
+     "Es sucht die passende Stelle mit Hilfe der Basenpaarung.",
+     "Es baut ein fremdes Gen in ein ringförmiges Plasmid ein."
+    ],
+    "answer": 0,
+    "explanation": "Die Leit-RNA sucht die Stelle mit der Basenpaarung. Das Protein Cas9 schneidet dort beide Stränge durch."
+   },
+   {
+    "id": "GE075",
+    "goal": 10,
+    "level": "G",
+    "type": "tf",
+    "prompt": "Goldreis bildet Provitamin A und soll gegen Vitamin-A-Mangel helfen.",
+    "answer": true,
+    "explanation": "Richtig. Vitamin-A-Mangel kann zu Blindheit führen."
+   },
+   {
+    "id": "GE076",
+    "goal": 10,
+    "level": "G",
+    "type": "tf",
+    "prompt": "In der Schweiz darf man bei der PID Embryonen nach dem Geschlecht auswählen.",
+    "answer": false,
+    "explanation": "Falsch. Verboten ist es, Embryonen nach Geschlecht oder anderen Wunschmerkmalen auszuwählen."
+   },
+   {
+    "id": "GE077",
+    "goal": 10,
+    "level": "G",
+    "type": "match",
+    "prompt": "Ordne jedem Begriff die passende Erklärung zu.",
+    "pairs": [
+     [
+      "GVO",
+      "Lebewesen mit gentechnisch verändertem Bauplan"
+     ],
+     [
+      "Moratorium",
+      "befristetes Verbot"
+     ],
+     [
+      "PID",
+      "Untersuchung von Embryonen vor der Übertragung"
+     ],
+     [
+      "Leit-RNA",
+      "findet die Schnittstelle mit der Basenpaarung"
+     ]
+    ],
+    "explanation": "Diese Begriffe stehen in Kapitel 7."
+   },
+   {
+    "id": "GE078",
+    "goal": 10,
+    "level": "G",
+    "type": "mc",
+    "prompt": "Welches Argument spricht gegen die grüne Gentechnik?",
+    "options": [
+     "Veränderte Gene könnten auf Wildpflanzen übergehen.",
+     "Goldreis könnte gegen Vitamin-A-Mangel helfen.",
+     "Pflanzen könnten besser vor Schädlingen geschützt sein.",
+     "Pflanzen könnten auf gleicher Fläche mehr Ertrag bringen."
+    ],
+    "answer": 0,
+    "explanation": "Kritiker befürchten unter anderem, dass sich veränderte Gene auf Wildpflanzen übertragen. Die anderen Aussagen sind Ziele der grünen Gentechnik."
+   },
+   {
+    "id": "GE079",
+    "goal": 10,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Wofür ist die PID in der Schweiz erlaubt?",
+    "options": [
+     "Für Paare, die ein besonders grosses Kind bekommen möchten",
+     "Für Paare, die sich ein Kind mit bestimmter Augenfarbe wünschen",
+     "Für alle Paare, die das Geschlecht ihres Kindes wählen wollen",
+     "Für Paare, die eine schwere Erbkrankheit weitergeben könnten"
+    ],
+    "answer": 3,
+    "explanation": "Seit 1. 9. 2017 ist die PID erlaubt für Paare, die eine schwere Erbkrankheit weitergeben könnten, und zur Untersuchung der Chromosomenzahl."
+   },
+   {
+    "id": "GE080",
+    "goal": 10,
+    "level": "E",
+    "type": "mc",
+    "prompt": "Was gehört zu einer begründeten Stellungnahme?",
+    "options": [
+     "Möglichst viele Fachwörter, aber keine Meinung",
+     "Eine Meinung, zwei Argumente und ein Gegenargument",
+     "Nur die eigene Meinung, ohne jede Begründung",
+     "Die Meinung, die die Mehrheit der Klasse hat"
+    ],
+    "answer": 1,
+    "explanation": "Eine Stellungnahme nennt eine klare Meinung, begründet sie mit Argumenten und geht auf ein Gegenargument ein."
+   }
+  ]
+ }
+}
