@@ -67,10 +67,16 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L
 function home(){color('#1fa37a');setNav('',false);
  view(`<section class="hero"><div class="brand"><i></i>Lernpfad</div><h1>Bereit für die nächste Etappe?</h1><p>Wähle ein Fach und geh deinen Weg Schritt für Schritt.</p>${mtn()}</section>
  <div class="chips"><div class="chip"><b>${fmt(store.xp)}</b><small>XP</small></div><div class="chip"><b>${dayStreak()}</b><small>Tage in Folge</small></div><div class="chip"><b>${Object.keys(store.badges).length}/3</b><small>Abzeichen</small></div></div>
- <h3>Fächer</h3><div class="grid">${DATA.subjects.map((s,i)=>{const ts=s.topics.filter(t=>CFG.topics[t.id]!=='spaeter'),q=ts.reduce((a,t)=>a+t.questions.length,0),r=ts.reduce((a,t)=>a+prog(t).r,0);
+ <h3>Fächer</h3><div class="grid">${adventTile()}${DATA.subjects.map((s,i)=>{const ts=s.topics.filter(t=>CFG.topics[t.id]!=='spaeter'),q=ts.reduce((a,t)=>a+t.questions.length,0),r=ts.reduce((a,t)=>a+prog(t).r,0);
   return `<button class="card tile subj" style="--c:${s.color}" data-i="${i}"><img src="${s.icon}" alt=""><span><b>${esc(s.name)}</b>${ts.length?`<small>${ts.length} ${ts.length>1?'Themen':'Thema'}${q?` · ${r}/${q} Fragen geschafft`:''}</small>${q?`<i class="mini"><i style="width:${r/q*100}%"></i></i>`:''}`:'<small class="soon">Bald verfügbar</small>'}</span></button>`}).join('')}</div>
  <p class="hint">Alles bleibt nur auf diesem Gerät, ohne Login und ohne Rangliste. Auf dem iPhone kann der Fortschritt verloren gehen (z.B. wenn Safari Daten löscht).</p>`);
  app.querySelectorAll('.subj').forEach(b=>b.onclick=()=>{S=DATA.subjects[b.dataset.i];themen()})}
+
+/* Adventskalender 9a (Dezember 2026): eigene Seite advent/, Fortschritt nur auf dem Geraet */
+function adventTile(){let n=0;try{n=Object.keys((JSON.parse(localStorage.getItem('lernpfad-advent-v1')||'{}').cw)||{}).length}catch(e){}
+ const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ const sub=(p.year+'-'+p.month+'-'+p.day)<'2026-12-01'?'14 Tage · ab 1. Dezember':`14 Tage · ${n}/14 geschafft`;
+ return `<a class="card tile advent" style="--c:#d9473f" href="advent/"><img src="icons/fach-advent.svg" alt=""><span><b>Adventskalender${n?'':'<em class="new">NEU</em>'}</b><small>Die Spur des Chlouse-Sacks<br>${sub}</small><i class="mini"><i style="width:${n/14*100}%"></i></i></span></a>`}
 
 function themen(){color(S.color);setNav('',false);store.favs=store.favs||[];
  const vis=S.topics.filter(t=>CFG.topics[t.id]!=='spaeter'),fav=vis.filter(t=>store.favs.includes(t.id)),rest=vis.filter(t=>!store.favs.includes(t.id));

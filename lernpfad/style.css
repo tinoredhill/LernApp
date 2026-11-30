@@ -107,3 +107,8 @@ html,body{overscroll-behavior-y:none}
 #app{transition:transform .25s ease}body.ptr-on #app{transform:translateY(var(--ptr,0px))}
 @media (prefers-reduced-motion:reduce){.ptr,#app{transition:none}.ptr.spin i{animation:none}}
 .ptr:not(.pull):not(.spin):not(.msg){opacity:0}
+
+/* Adventskalender-Kachel */
+a.tile{text-decoration:none}
+.tile.advent{background:linear-gradient(120deg,#1a2347 0%,#18272a 70%);border-left-color:#d9473f}
+.tile.advent .new{font-style:normal;display:inline-block;margin-left:8px;padding:2px 8px;border-radius:8px;background:#d9473f;color:#fff;font-size:.72rem;font-weight:800;vertical-align:2px;letter-spacing:.04em}
