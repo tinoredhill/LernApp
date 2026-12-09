@@ -15,6 +15,18 @@ const LP={1:[0,-58,'middle'],2:[-28,22,'end'],3:[-28,-4,'end'],4:[28,-12,'start'
 let D=null,store={cw:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.cw&&typeof s.cw==='object')store=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+/* Sperre: nach 2 Fehlversuchen 60 Sekunden Pause, Zaehler pro Tag, lokal gespeichert */
+const MAXF=2,PAUSE=60000;let pauseUhr=null;
+const fehlVon=n=>{if(!store.fehl||typeof store.fehl!=='object')store.fehl={};return store.fehl[n]||{c:0,bis:0}};
+const rest=n=>Math.max(0,(fehlVon(n).bis||0)-Date.now());
+function fehlZaehlen(n){const f=fehlVon(n);f.c=(f.c||0)+1;if(f.c>=MAXF){f.c=0;f.bis=Date.now()+PAUSE}store.fehl[n]=f;save();return rest(n)>0}
+function fehlWeg(n){if(store.fehl&&store.fehl[n]){delete store.fehl[n];save()}}
+function pause(n,fb,bt,inp){clearInterval(pauseUhr);const sl=$('#sl');
+ const tick=()=>{if(!document.body.contains(fb)){clearInterval(pauseUhr);return}const r=rest(n);
+  if(r<=0){clearInterval(pauseUhr);bt.disabled=false;inp.disabled=false;if(sl)sl.disabled=false;fb.innerHTML='<div class="fb ok"><b>Weiter geht’s!</b>Ihr könnt es jetzt nochmals versuchen.</div>';return}
+  bt.disabled=true;inp.disabled=true;if(sl)sl.disabled=true;
+  fb.innerHTML='<div class="fb no pause"><b>Kurze Pause, das Schloss muss sich erholen.</b>Zweimal hat es nicht gepasst. Prüft in der Zwischenzeit nochmals alle vier Teile. Weiter in <span class="countdown">'+Math.ceil(r/1000)+'</span> Sekunden.</div>'};
+ tick();pauseUhr=setInterval(tick,1000)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function norm(s){return String(s||'').normalize('NFC').toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/[^A-Z0-9]/g,'')}
 function heute(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return p.year+'-'+p.month+'-'+p.day}
@@ -106,12 +118,14 @@ function weiter(t){const nx=D.tage[t.n];if(!nx)return `<div class="schloss-btn">
 function vorab(t){const nx=D.tage[t.n];return nx&&heute()<nx.datum?weiter(t):''}
 function formular(t){
  $('#loes').innerHTML=`<form class="code" id="cf" autocomplete="off"><label for="cw">Codewort</label><div class="row"><input id="cw" name="cw" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Codewort eingeben"><button type="submit">Prüfen</button></div><div id="fb" aria-live="polite"></div>${vorab(t)}</form>`;
+ if(rest(t.n)>0)pause(t.n,$('#fb'),$('#cf button[type=submit]'),$('#cw'));
  $('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#cw').value,fb=$('#fb'),bt=$('#cf button[type=submit]');
+  if(rest(t.n)>0){pause(t.n,fb,bt,$('#cw'));return}
   if(!norm(v)){fb.innerHTML='<div class="fb no"><b>Noch nicht ganz.</b>Bitte zuerst ein Codewort eingeben.</div>';return}
   bt.disabled=true;bt.textContent='Prüfe …';fb.innerHTML='';
   const L=await oeffnen(t.loesung,v);bt.disabled=false;bt.textContent='Prüfen';
-  if(!L){fb.innerHTML='<div class="fb no"><b>Noch nicht ganz.</b>Prüft, ob ihr alle vier Teile gelöst habt, und versucht es nochmals.</div>';return}
-  store.cw[t.n]=norm(v);save();erfolg(t,L,store.cw[t.n]);$('#loes').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
+  if(!L){if(fehlZaehlen(t.n)){pause(t.n,fb,bt,$('#cw'));return}fb.innerHTML='<div class="fb no"><b>Noch nicht ganz.</b>Prüft, ob ihr alle vier Teile gelöst habt, und versucht es nochmals. Nach einem weiteren falschen Versuch gibt es eine kurze Pause.</div>';return}
+  fehlWeg(t.n);store.cw[t.n]=norm(v);save();erfolg(t,L,store.cw[t.n]);$('#loes').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
 }
 function erfolg(t,L,cw){
  $('#loes').innerHTML=`<div class="fb ok" id="ok"><b>${CHECK.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px;margin-right:6px"')}Das Codewort stimmt: ${esc(cw)}</b>${L.erklaerung.map(p=>`<p>${p}</p>`).join('')}${L.vorschau?`<div class="vorschau"><b>Vorschau:</b> ${L.vorschau}</div>`:''}</div>`
@@ -127,11 +141,13 @@ function sperre(t,art){
   <form class="code" id="kf" autocomplete="off"><label for="kw">Codewort von Tag ${vt.n}</label><div class="row"><input id="kw" type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Codewort eingeben"><button type="submit">Freischalten</button></div><div id="kfb" aria-live="polite"></div></form>
   <p style="margin-top:16px"><a class="btn sec" href="#tag-${vt.n}">Zu Tag ${vt.n}: ${esc(nameVon(vt))}</a></p>`;
  zeigen(h+'</div>');document.title=`Tag ${t.n} · gesperrt`;
- const f=$('#kf');if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('#kw').value,fb=$('#kfb'),bt=f.querySelector('button');
+ const f=$('#kf');if(f&&rest(vt.n)>0)pause(vt.n,$('#kfb'),f.querySelector('button'),$('#kw'));
+ if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('#kw').value,fb=$('#kfb'),bt=f.querySelector('button');
+  if(rest(vt.n)>0){pause(vt.n,fb,bt,$('#kw'));return}
   if(!norm(v)){fb.innerHTML='<div class="fb no"><b>Noch nicht ganz.</b>Bitte zuerst ein Codewort eingeben.</div>';return}
   bt.disabled=true;bt.textContent='Prüfe …';const L=await oeffnen(vt.loesung,v);bt.disabled=false;bt.textContent='Freischalten';
-  if(!L){fb.innerHTML=`<div class="fb no"><b>Noch nicht ganz.</b>Das ist nicht das Codewort von Tag ${vt.n}. Versucht es nochmals.</div>`;return}
-  store.cw[vt.n]=norm(v);save();tag(t.n)};
+  if(!L){if(fehlZaehlen(vt.n)){pause(vt.n,fb,bt,$('#kw'));return}fb.innerHTML=`<div class="fb no"><b>Noch nicht ganz.</b>Das ist nicht das Codewort von Tag ${vt.n}. Versucht es nochmals.</div>`;return}
+  fehlWeg(vt.n);store.cw[vt.n]=norm(v);save();tag(t.n)};
 }
 /* Material */
 function material(m,n){
@@ -143,7 +159,7 @@ function material(m,n){
  if(m.typ==='winkelscheibe')return winkel(m.felder);
  if(m.typ==='kmtafeln')return `<p class="mt">Kilometertafeln im Tunnel, von km 0 (${esc(m.start)}) bis km ${m.tafeln.length-1} (${esc(m.ende)}):</p><div class="km"><div class="p"><small>Nordportal</small><b style="font-size:1rem">Erstfeld</b></div>${m.tafeln.map(([k,b])=>`<div><small>km ${k}</small><b>${b}</b></div>`).join('')}<div class="p"><small>Südportal</small><b style="font-size:1rem">Bodio</b></div></div>`;
  if(m.typ==='notiz')return `<div class="hinweis"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fbf4e2" stroke="#8e2620" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="#f3e6c4" stroke="#8e2620" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="#8e2620"/><path d="M24 3v9M24 36v9M3 24h9M36 24h9" stroke="#8e2620" stroke-width="2"/></svg><div>${m.text}</div></div>`;
- if(m.typ==='reihe'){const st=(store['reihe'+n]&&store['reihe'+n].length===m.stuecke.length)?store['reihe'+n]:m.stuecke.map((x,i)=>i);
+ if(m.typ==='reihe'){const st=(store['reihe'+n]&&store['reihe'+n].length===m.stuecke.length)?store['reihe'+n]:(m.start||m.stuecke.map((x,i)=>i));
   return `<p class="mt">${m.art==='figuren'?'Vier Figuren mit Hut-Nummer.':m.text} Mit den Pfeilen könnt ihr die Reihenfolge ausprobieren.</p><div class="reihe" id="reihe">${st.map((i,p)=>{const [nm,nr]=m.stuecke[i];
    return `<div class="fig">${m.art==='figuren'?figur(i,nr):''}<b>${esc(nm)}</b>${m.art==='figuren'?`<span class="nr" aria-label="Hut-Nummer ${nr}">${nr}</span>`:`<span class="nr">Nr. ${nr}</span>`}<span class="mv"><button type="button" data-p="${p}" data-d="-1" aria-label="${esc(nm)} nach links"${p===0?' disabled':''}>◀</button><button type="button" data-p="${p}" data-d="1" aria-label="${esc(nm)} nach rechts"${p===st.length-1?' disabled':''}>▶</button></span></div>`}).join('')}</div>${m.art==='figuren'?`<p class="regel">${m.text}</p>`:''}`}
  return '';
@@ -155,7 +171,7 @@ function aktiv(m,n){if(!m)return;
   const sl=$('#sl');sl.onclick=()=>{const f=$('#cf');if(!f)return;$('#cw').value=z.join('');f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}))};
   if(store.cw[n])sl.closest('.schloss-btn').hidden=true}
  if(m.typ==='reihe'){const box=$('#reihe');box.onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;
-  const st=(store['reihe'+n]&&store['reihe'+n].length===m.stuecke.length)?store['reihe'+n].slice():m.stuecke.map((x,i)=>i),p=+b.dataset.p,q=p+(+b.dataset.d);
+  const st=(store['reihe'+n]&&store['reihe'+n].length===m.stuecke.length)?store['reihe'+n].slice():(m.start||m.stuecke.map((x,i)=>i)).slice(),p=+b.dataset.p,q=p+(+b.dataset.d);
   if(q<0||q>=st.length)return;[st[p],st[q]]=[st[q],st[p]];store['reihe'+n]=st;save();$('.panel.mat').innerHTML='<h2 class="x">Material</h2>'+material(m,n);aktiv(m,n)}}
 }
 function uhr(f,N,titel){const R=150,c=200;let s=`<svg class="svgmat" viewBox="0 0 400 400" role="img" aria-label="${titel} mit ${N} Feldern"><circle cx="${c}" cy="${c}" r="190" fill="#fbf4e2" stroke="#8e2620" stroke-width="6"/><circle cx="${c}" cy="${c}" r="8" fill="#8e2620"/>`;
